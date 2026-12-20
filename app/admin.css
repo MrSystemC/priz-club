@@ -1,0 +1,171 @@
+.admin-nav > a {
+  padding: 12px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--yellow);
+}
+.admin-nav button,
+.admin-nav a {
+  white-space: nowrap;
+}
+.admin-row .person {
+  min-width: 0;
+}
+.admin-main .records {
+  width: 100%;
+  min-width: 0;
+}
+.admin-main > *,
+.admin-main > .dash-charts > *,
+.admin-main .spread > *,
+.finance-metrics > *,
+.admin-row > * {
+  min-width: 0;
+}
+.admin-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+.admin-main .searchbox > .lucide {
+  position: absolute;
+  left: 12px;
+  width: 17px;
+}
+.admin-main .searchbox input {
+  padding-left: 36px;
+}
+.admin-main .demo-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #d8c6ff;
+  padding: 18px 22px;
+}
+.demo-task .btn {
+  flex-shrink: 0;
+}
+.demo-task p {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  margin-top: 6px;
+  max-width: 610px;
+}
+.admin-compact .ell {
+  min-width: 0;
+  max-width: 100%;
+}
+.admin-main .result-count {
+  min-height: 25px;
+  align-items: center;
+}
+.result-count .text-button {
+  font-size: 0.87rem;
+  gap: 6px;
+}
+.result-count .text-button .lucide {
+  width: 16px;
+  height: 16px;
+}
+.admin-row .flag {
+  font-size: 0.81rem;
+}
+.admin-main .immediate {
+  gap: 12px;
+  padding: 0 18px 16px;
+}
+.review-buttons,
+.request-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.review-buttons .btn,
+.request-buttons .btn {
+  font-size: 0.88rem;
+  min-height: 36px;
+  gap: 5px;
+  padding-inline: 11px;
+}
+.review-buttons .lucide,
+.request-buttons .lucide {
+  width: 17px;
+}
+.dash-charts .spread small {
+  align-self: flex-start;
+}
+.dash-charts .week-graph {
+  margin-bottom: 13px;
+}
+.week-graph div {
+  min-width: 0;
+}
+.week-graph b {
+  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+}
+.finance-metrics {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.finance-metrics .stat {
+  padding: 0;
+}
+.finance-metrics .stat strong {
+  font-size: clamp(1.03rem, 1.55vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+.check-ledger {
+  border: 1px solid var(--line);
+  background: #f6f6f2;
+  border-radius: 12px;
+}
+.check-ledger summary svg:first-child {
+  margin-left: 0;
+  width: 18px;
+}
+.check-ledger summary svg:last-child {
+  margin-left: auto;
+}
+.check-ledger[open] summary svg:first-child {
+  transform: none;
+}
+.check-ledger p {
+  margin-block: 9px;
+}
+.summary-games .row > b:first-child {
+  text-align: left;
+}
+.admin-nav {
+  max-width: 100%;
+  min-width: 0;
+}
+.dialog-inside .under {
+  overflow-wrap: anywhere;
+}
+.dialog-inside .dialog-actions .btn {
+  flex: 1;
+}
+.profile-summary > div > div {
+  min-width: 0;
+}
+.profile-summary h3 {
+  overflow-wrap: anywhere;
+}
+.admin-main .pager,
+.wallet-list .pager,
+.shelf .pager,
+.prize-grid + .pager {
+  margin-top: 20px;
+  border: var(--edge);
+  border-radius: 15px;
+  background: var(--white);
+}
+.dialog-inside .notices button {
+  line-height: 1.45;
+}
+.admin-main .panel[aria-busy='true'] {
+  opacity: 0.64;
+}

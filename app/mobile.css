@@ -1,0 +1,1450 @@
+@media (min-width: 1500px) {
+  .hero p {
+    max-width: 415px;
+  }
+  .hero h1 {
+    font-size: 3.52rem;
+  }
+  .prize-art {
+    height: 217px;
+  }
+  .brand .bolt {
+    width: 53px;
+  }
+}
+@media (max-width: 1250px) {
+  .frame {
+    width: 93%;
+  }
+  .top-inner {
+    gap: 16px;
+  }
+  .top-inner nav {
+    gap: 4px;
+  }
+  nav button {
+    padding-inline: 11px;
+    font-size: 0.95rem;
+  }
+  .account .ell {
+    max-width: 88px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .hero p {
+    max-width: 54%;
+  }
+  .hero-actions .btn {
+    font-size: 0.96rem;
+    padding: 10px 15px;
+  }
+  .calc-fields label {
+    font-size: 0.88rem;
+  }
+  .prize-body {
+    padding: 15px;
+  }
+  .card-meta {
+    gap: 7px;
+    font-size: 0.8rem;
+  }
+  .card-meta .lucide {
+    width: 14px;
+  }
+  .admin-layout {
+    grid-template-columns: 194px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .admin-row {
+    padding: 15px;
+    gap: 12px;
+  }
+  .admin-main .immediate {
+    padding-inline: 15px;
+  }
+  .list-filters {
+    gap: 9px;
+  }
+  .list-filters select {
+    padding-inline: 11px 33px;
+  }
+}
+@media (max-width: 1120px) {
+  .account .ell,
+  .account > .lucide {
+    display: none;
+  }
+  .wallet-pill {
+    margin-inline: 2px 6px;
+    gap: 6px;
+  }
+  .top-inner {
+    height: 72px;
+  }
+  .home-feature {
+    grid-template-columns: minmax(0, 1fr) 302px;
+  }
+  .hero-content {
+    padding: 22px;
+  }
+  .hero h1 {
+    font-size: 3.41vw;
+  }
+  .hero p {
+    font-size: 0.92rem;
+    margin: 14px 0 19px;
+    max-width: 56%;
+  }
+  .hero-actions {
+    gap: 12px;
+  }
+  .hero-actions .btn {
+    font-size: 0.91rem;
+    padding-inline: 12px;
+    min-height: 44px;
+  }
+  .hero-actions .how {
+    font-size: 0.85rem;
+    gap: 5px;
+  }
+  .hero-illustration {
+    width: 45%;
+  }
+  .calc {
+    padding: 17px;
+    gap: 13px;
+  }
+  .calc-fields label input {
+    font-size: 1rem;
+  }
+  .shelf-right {
+    gap: 12px;
+  }
+  .shelf h2 {
+    font-size: 1.32rem;
+  }
+  .list-filters .find {
+    flex-basis: 100%;
+  }
+  .list-filters .select {
+    flex: 1;
+  }
+  .prize-body {
+    padding: 13px;
+  }
+  .prize-card h3 {
+    font-size: 1.02rem;
+  }
+  .card-meta {
+    gap: 4px 10px;
+  }
+  .card-meta span {
+    gap: 3px;
+  }
+  .card-meta span:first-child {
+    max-width: 100%;
+  }
+  .prize-art .art {
+    height: 78%;
+  }
+  .prize-art .art-bike {
+    height: 80%;
+  }
+  .prize-art .art-play {
+    height: 92%;
+  }
+  .sample-stamp,
+  .card-badge {
+    top: 9px;
+    left: 9px;
+  }
+  .sample-stamp {
+    font-size: 0.71rem;
+  }
+  .steps p {
+    font-size: 0.89rem;
+  }
+  .admin-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .admin-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+  }
+  .admin-nav button,
+  .admin-nav a {
+    padding: 8px 11px;
+    font-size: 0.9rem;
+  }
+  .admin-nav b {
+    font-size: 0.74rem;
+  }
+  .draw-grid {
+    grid-template-columns: minmax(0, 1fr) 342px;
+  }
+  .pad {
+    padding: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .top-inner {
+    gap: 12px;
+  }
+  .top-inner nav {
+    gap: 3px;
+  }
+  .top-inner .brand span {
+    font-size: 1.25rem;
+  }
+  .brand .bolt {
+    width: 34px;
+  }
+  .top-inner .brand {
+    gap: 1px;
+  }
+  nav button {
+    font-size: 0.88rem;
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  nav svg.lucide {
+    width: 18px;
+    height: 18px;
+  }
+  .tools .wallet-pill .balance {
+    display: none;
+  }
+  .tools .wallet-pill .short-balance {
+    display: inline;
+  }
+  .wallet-pill button:first-child {
+    font-size: 0.96rem;
+    gap: 4px;
+    padding-left: 7px;
+  }
+  .tools .wallet-pill .coin {
+    width: 20px;
+  }
+  .home-feature {
+    grid-template-columns: minmax(0, 1fr) 274px;
+    gap: 15px;
+  }
+  .hero h1 {
+    font-size: 3.27vw;
+    line-height: 1.09;
+  }
+  .hero p {
+    font-size: 0.89rem;
+    max-width: 58%;
+  }
+  .hero-actions .how {
+    font-size: 0.81rem;
+  }
+  .hero-actions .btn {
+    padding-inline: 10px;
+    font-size: 0.86rem;
+  }
+  .hero-actions .btn .lucide {
+    width: 17px;
+  }
+  .hero-illustration {
+    height: 86%;
+  }
+  .hero-illustration .art {
+    width: 85%;
+  }
+  .calc {
+    gap: 13px;
+  }
+  .calc h2 {
+    font-size: 1rem;
+  }
+  .calc-fields {
+    gap: 9px;
+  }
+  .calc-fields label,
+  .money-summary > div > span:first-child {
+    font-size: 0.85rem;
+  }
+  .calc .money-summary > div:last-child strong {
+    font-size: 0.91rem;
+  }
+  .money-summary > div {
+    font-size: 0.92rem;
+  }
+  .money-summary > div:last-child {
+    padding-top: 11px;
+  }
+  .calc-fields label input {
+    padding-left: 9px;
+    font-size: 1rem;
+    min-height: 40px;
+  }
+  .calc-fields label svg {
+    width: 17px;
+    right: 9px;
+  }
+  .shelf h2 {
+    font-size: 1.21rem;
+  }
+  .shelf-right .segments button {
+    font-size: 0.87rem;
+    padding: 8px 10px;
+  }
+  .shelf-right .row {
+    gap: 9px;
+  }
+  .shelf-right .btn.by-code {
+    font-size: 0.87rem;
+    padding-inline: 11px;
+  }
+  .prize-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .prize-art {
+    height: clamp(170px, 23vw, 216px);
+  }
+  .prize-card h3 {
+    font-size: 1.19rem;
+  }
+  .prize-body {
+    padding: 17px;
+  }
+  .card-meta {
+    font-size: 0.88rem;
+    gap: 6px 14px;
+  }
+  .steps {
+    gap: 20px;
+  }
+  .steps article {
+    flex-direction: column;
+  }
+  .steps h3 {
+    font-size: 1.1rem;
+  }
+  .library-head .segments button {
+    font-size: 0.86rem;
+    padding-inline: 10px;
+  }
+  .form-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(257px, 1fr);
+  }
+  .editor .fields {
+    gap: 12px;
+  }
+  .editor .fields :is(select, input) {
+    font-size: 0.94rem;
+  }
+  .step-tabs button {
+    font-size: 0.88rem;
+  }
+  .editor .photos {
+    gap: 8px;
+  }
+  .add-photo {
+    font-size: 0.8rem;
+  }
+  .draw-grid {
+    grid-template-columns: minmax(0, 1fr) 317px;
+    gap: 17px;
+  }
+  .draw-grid .pad {
+    padding: 17px;
+  }
+  .draw-grid .gallery > .prize-art {
+    height: 252px;
+  }
+  .draw-grid .buy .segments button {
+    font-size: 0.84rem;
+    padding: 9px 5px;
+  }
+  .draw-grid .host-line {
+    flex-wrap: wrap;
+  }
+  .draw-grid .host-line .small-row {
+    max-width: 100%;
+    text-align: left;
+  }
+  .wallet-grid {
+    grid-template-columns: 278px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .wallet-card {
+    padding: 18px;
+  }
+  .wallet-side .btn {
+    font-size: 0.93rem;
+  }
+  .wallet-list .segments {
+    overflow: auto;
+  }
+  .wallet-list .segments button {
+    font-size: 0.89rem;
+  }
+  footer .row {
+    gap: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .top-inner {
+    height: auto;
+    min-height: 115px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 12px 0 10px;
+  }
+  .top-inner .brand span {
+    font-size: 1.45rem;
+  }
+  .brand .bolt {
+    width: 40px;
+  }
+  .top-inner .tools {
+    justify-self: end;
+  }
+  .account .ell {
+    display: block;
+  }
+  .top-inner nav {
+    grid-row: 2;
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .top-inner nav button {
+    font-size: 0.96rem;
+    min-height: 40px;
+    padding-block: 9px;
+  }
+  .home-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .hero-illustration {
+    height: 100%;
+    width: 45%;
+  }
+  .hero-content {
+    padding: 25px;
+  }
+  .hero h1 {
+    font-size: clamp(1.95rem, 5vw, 2.38rem);
+  }
+  .hero p {
+    max-width: 54%;
+    font-size: 0.96rem;
+  }
+  .hero-actions .btn {
+    font-size: 0.94rem;
+    padding-inline: 13px;
+  }
+  .hero-actions .how {
+    font-size: 0.87rem;
+  }
+  .calc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 28px;
+    padding: 19px 22px;
+  }
+  .calc .money-summary {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    gap: 7px;
+  }
+  .calc h2 {
+    font-size: 1.06rem;
+  }
+  .calc .invalid-calc {
+    grid-column: 2;
+    grid-row: 1/3;
+    padding: 3px;
+    align-self: center;
+  }
+  .calc-fields label input {
+    margin-top: 5px;
+  }
+  .calc-fields label {
+    font-size: 0.85rem;
+  }
+  .shelf-head {
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+  .shelf-head h2 {
+    font-size: 1.39rem;
+  }
+  .shelf-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .list-filters .find {
+    flex-basis: 100%;
+  }
+  .list-filters .select {
+    flex-basis: auto;
+  }
+  .list-filters > input {
+    flex: 1;
+    min-width: 100px;
+  }
+  .wallet-grid,
+  .form-grid,
+  .draw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: static;
+    align-items: start;
+  }
+  .editor-preview .preview-card {
+    grid-row: span 2;
+  }
+  .draw-grid .draw-left,
+  .draw-grid .draw-side {
+    display: contents;
+  }
+  .draw-grid .draw-left > article {
+    order: -5;
+  }
+  .draw-grid .outcome {
+    order: -4;
+  }
+  .draw-grid .controls {
+    order: -3;
+  }
+  .draw-grid .checkout {
+    order: -2;
+  }
+  .draw-grid .chat {
+    order: -1;
+  }
+  .draw-grid .share-card {
+    order: 1;
+  }
+  .draw-grid .draw-side > .text-button {
+    order: 3;
+  }
+  .draw-grid .pad {
+    padding: 21px;
+  }
+  .draw-grid .gallery > .prize-art {
+    height: clamp(218px, 46vw, 337px);
+  }
+  .draw-grid .numbers {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .draw-grid .buy .segments button {
+    font-size: 0.96rem;
+  }
+  .draw-grid .host-line .small-row {
+    max-width: 50%;
+  }
+  .wallet-card > .amount {
+    font-size: 1.93rem;
+  }
+  .wallet-side {
+    gap: 12px;
+  }
+  .wallet-side > .btn {
+    display: none;
+  }
+  .dash-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-settings .panel,
+  .dash-charts .panel {
+    padding: 17px;
+  }
+  .dash-charts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .admin-row {
+    grid-template-columns: minmax(112px, 1fr) minmax(135px, 1.5fr) minmax(80px, 0.9fr) 15px;
+    gap: 10px;
+    padding-inline: 13px;
+    font-size: 0.91rem;
+  }
+  .admin-row .person {
+    gap: 6px;
+    font-size: 0.91rem;
+  }
+  .admin-row .flag {
+    font-size: 0.75rem;
+  }
+  .admin-filters .searchbox {
+    flex-basis: 100%;
+  }
+  .admin-main .demo-task {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .finance-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  footer.frame {
+    flex-direction: column;
+    margin-top: 32px;
+  }
+  .examples-caption {
+    gap: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .frame {
+    width: calc(100% - 32px);
+  }
+  .top-inner {
+    gap: 8px 6px;
+    min-height: 104px;
+    padding-block: 10px 8px;
+  }
+  .account .ell {
+    display: none;
+  }
+  .top-inner .brand span {
+    font-size: clamp(1.03rem, 4.55vw, 1.29rem);
+    letter-spacing: -0.08em;
+    -webkit-text-stroke: 0.35px;
+  }
+  .brand .bolt {
+    width: clamp(28px, 8.5vw, 38px);
+    margin-right: 1px;
+  }
+  .account .avatar {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .top-inner nav {
+    gap: 4px;
+  }
+  .top-inner nav button {
+    padding: 8px 4px;
+    min-height: 37px;
+    font-size: clamp(0.76rem, 3.2vw, 0.92rem);
+    gap: 5px;
+    border-radius: 10px;
+  }
+  .top-inner nav .lucide {
+    width: 16px;
+    height: 16px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .tools .wallet-pill {
+    min-height: 35px;
+    gap: 5px;
+    margin-inline: 1px 5px;
+    padding-right: 4px;
+  }
+  .wallet-pill button:first-child {
+    min-height: 31px;
+    padding: 0 0 0 5px;
+    font-size: 0.88rem;
+    gap: 3px;
+  }
+  .tools .wallet-pill .coin {
+    width: 18px;
+    height: 18px;
+  }
+  .wallet-pill .icon {
+    width: 21px;
+    height: 21px;
+  }
+  .wallet-pill .icon .lucide {
+    width: 13px;
+    height: 13px;
+  }
+  .tools > .icon {
+    width: 32px;
+    height: 34px;
+  }
+  .tools .bell .lucide {
+    width: 18px;
+  }
+  .tools :is(.admin-key, .bell) i {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.69rem;
+  }
+  .tools .admin-key {
+    margin-left: 0;
+  }
+  .demo-strip {
+    padding-block: 8px;
+    font-size: 0.82rem;
+  }
+  .demo-strip .row {
+    gap: 6px;
+  }
+  .demo-strip span {
+    display: none;
+  }
+  .demo-strip .lucide {
+    width: 15px;
+  }
+  .demo-strip a,
+  .demo-strip button {
+    gap: 3px;
+  }
+  .home-feature {
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .panel {
+    border-radius: 16px;
+    box-shadow: 2px 3px var(--ink);
+  }
+  .hero {
+    border-radius: 18px;
+  }
+  .hero-content {
+    padding: 20px 17px 17px;
+  }
+  .hero h1 {
+    font-size: clamp(1.43rem, 6.02vw, 2.14rem);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 0.19px;
+  }
+  .hero p {
+    max-width: 58%;
+    font-size: clamp(0.805rem, 3.33vw, 0.94rem);
+    font-weight: 490;
+    line-height: 1.39;
+    margin: 11px 0 17px;
+  }
+  .hero-illustration {
+    height: 73%;
+    top: 2%;
+    width: 43%;
+  }
+  .hero-illustration .bang {
+    width: 108%;
+    filter: drop-shadow(2px 2px var(--ink));
+  }
+  .hero-illustration .art {
+    width: 91%;
+    filter: drop-shadow(2px 3px 0 var(--ink));
+  }
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .hero-actions .btn {
+    min-height: 43px;
+    gap: 6px;
+    font-size: clamp(0.835rem, 3.48vw, 0.94rem);
+    padding: 10px 8px;
+    flex: 1;
+  }
+  .hero-actions .how {
+    font-size: clamp(0.755rem, 3.17vw, 0.9rem);
+    gap: 4px;
+    min-height: 40px;
+  }
+  .hero-actions .how svg {
+    width: 15px;
+  }
+  .calc {
+    gap: 9px 16px;
+    padding: 15px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .calc h2 {
+    grid-column: span 2;
+    font-size: 1rem;
+    gap: 7px;
+  }
+  .calc h2 .lucide {
+    width: 19px;
+    height: 19px;
+  }
+  .calc-fields {
+    display: contents;
+  }
+  .calc-fields label {
+    font-size: 0.79rem;
+  }
+  .calc-fields label input {
+    min-height: 36px;
+    font-size: 16px;
+    padding: 7px 30px 7px 10px;
+  }
+  .calc .money-summary,
+  .calc .invalid-calc {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .calc .money-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  .calc .money-summary > div:not(:last-child) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .calc .money-summary > div > span:first-child {
+    font-size: 0.74rem;
+  }
+  .calc .money-summary > div:last-child {
+    grid-column: span 2;
+    padding-top: 8px;
+    margin: 0;
+  }
+  .calc .money-summary .amount {
+    font-size: 1.05rem;
+  }
+  .calc .money-summary .coin {
+    width: 20px;
+    height: 20px;
+  }
+  .shelf {
+    margin-top: 28px;
+  }
+  .shelf-head {
+    position: relative;
+    gap: 14px;
+  }
+  .shelf h2 {
+    font-size: clamp(1.08rem, 4.4vw, 1.34rem);
+    min-height: 38px;
+    display: block;
+    padding-top: 8px;
+  }
+  .shelf-right .row .by-code {
+    position: absolute;
+    right: 0;
+    top: 0;
+    min-height: 35px;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 0.83rem;
+  }
+  .by-code .lucide {
+    width: 16px;
+    height: 16px;
+  }
+  .shelf-right .segments {
+    flex: 1;
+  }
+  .shelf-right .segments button {
+    font-size: clamp(0.79rem, 3.27vw, 0.88rem);
+    padding-inline: 5px;
+  }
+  .shelf-right .row,
+  .shelf-right {
+    gap: 8px;
+  }
+  .shelf-right .icon.outlined {
+    width: 39px;
+    height: 39px;
+    min-height: 39px;
+  }
+  .prize-grid {
+    gap: 15px 11px;
+  }
+  .prize-card {
+    border-radius: 14px;
+  }
+  .prize-card .prize-art {
+    height: clamp(120px, 34vw, 178px);
+  }
+  .prize-art .art {
+    height: 72%;
+    width: 84%;
+    margin-top: 15px;
+    filter: drop-shadow(1px 3px #17161a56);
+  }
+  .prize-art .art-play {
+    height: 83%;
+  }
+  .prize-art .s1 {
+    top: 19%;
+    right: 9%;
+    width: 8%;
+  }
+  .prize-art .s2 {
+    bottom: 13%;
+    left: 5%;
+    width: 10%;
+  }
+  .sample-stamp,
+  .card-badge {
+    left: 7px;
+    top: 7px;
+  }
+  .sample-stamp,
+  .card-badge .flag {
+    font-size: 0.66rem;
+    padding: 4px 7px;
+    box-shadow: none;
+  }
+  .secret {
+    right: 7px;
+    top: 7px;
+    padding: 3px;
+  }
+  .prize-body {
+    padding: 11px 10px 10px;
+    gap: 7px;
+  }
+  .prize-card h3 {
+    font-size: clamp(0.93rem, 3.9vw, 1.12rem);
+    line-height: 1.19;
+    letter-spacing: -0.034em;
+  }
+  .card-meta {
+    font-size: 0.75rem;
+    align-items: flex-start;
+    gap: 4px 8px;
+  }
+  .card-meta .lucide {
+    width: 12px;
+    height: 12px;
+  }
+  .card-bottom {
+    gap: 3px;
+    padding-top: 3px;
+  }
+  .card-bottom .amount {
+    font-size: 1.02rem;
+    gap: 4px;
+  }
+  .card-bottom .coin {
+    width: 18px;
+    height: 18px;
+  }
+  .card-bottom small {
+    font-size: 0.73rem;
+  }
+  .card-bottom > div {
+    flex-wrap: wrap;
+    gap: 2px 5px;
+  }
+  .card-bottom .amount {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .card-arrow {
+    width: 26px;
+    height: 26px;
+    border-width: 1.7px;
+  }
+  .card-arrow .lucide {
+    width: 15px;
+  }
+  .prize-body .progress {
+    font-size: 0.74rem;
+    margin: 2px 0;
+  }
+  .prize-body .progress .spread {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .mine-numbers {
+    font-size: 0.75rem;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 25px;
+    padding-top: 22px;
+  }
+  .steps article {
+    flex-direction: row;
+  }
+  .steps article > span {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+  .steps h3 {
+    font-size: 1rem;
+  }
+  .steps p,
+  .examples-caption {
+    font-size: 0.84rem;
+  }
+  .section-head {
+    margin: 23px 0 18px;
+    gap: 14px;
+  }
+  .section-head h1 {
+    font-size: clamp(1.28rem, 5.6vw, 1.73rem);
+    line-height: 1.18;
+  }
+  .section-head .actions .btn,
+  .section-head .btn {
+    font-size: 0.92rem;
+    min-height: 40px;
+    padding: 8px 11px;
+  }
+  .section-head .actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .list-filters {
+    padding: 12px;
+    gap: 9px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .list-filters .find,
+  .list-filters .select:nth-child(4) {
+    grid-column: span 2;
+  }
+  .list-filters .select {
+    min-width: 0;
+  }
+  .list-filters .select select {
+    font-size: 0.86rem;
+    padding-left: 9px;
+    padding-right: 26px;
+  }
+  .list-filters .select > svg {
+    right: 7px;
+  }
+  .list-filters > input {
+    width: 100%;
+  }
+  .list-filters .find {
+    min-width: 0;
+  }
+  .list-filters input {
+    font-size: 16px;
+  }
+  .list-filters > .icon {
+    justify-self: end;
+  }
+  .library-head .segments {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .pad,
+  .draw-grid .pad {
+    padding: 16px;
+  }
+  .stack {
+    gap: 15px;
+  }
+  .step-tabs button {
+    font-size: 0.83rem;
+    gap: 5px;
+  }
+  .step-tabs button span {
+    width: 24px;
+    height: 24px;
+  }
+  .editor .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor .fields :is(select, input) {
+    font-size: 16px;
+  }
+  .editor-preview {
+    display: flex;
+  }
+  .editor .btn {
+    padding-inline: 12px;
+    font-size: 0.9rem;
+  }
+  .editor .add-photo {
+    font-size: 0.74rem;
+  }
+  .editor .add-photo .lucide {
+    width: 19px;
+    height: 19px;
+  }
+  .thumb,
+  .add-photo {
+    aspect-ratio: 1;
+  }
+  .thumb .icon {
+    width: 25px;
+    height: 25px;
+  }
+  .form-grid,
+  .draw-grid {
+    gap: 15px;
+  }
+  .draw-grid .numbers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .draw-grid .gallery > .prize-art {
+    height: clamp(175px, 53vw, 257px);
+  }
+  .draw-grid h1 {
+    font-size: 1.38rem;
+  }
+  .draw-grid .chat form {
+    gap: 8px;
+  }
+  .draw-grid .chat form .btn {
+    padding-inline: 12px;
+  }
+  .draw-grid .proof code {
+    font-size: 0.77rem;
+  }
+  .draw-grid .host-line h3 {
+    font-size: 1rem;
+  }
+  .draw-grid .host-line .small-row {
+    max-width: 100%;
+  }
+  .draw-grid .spread:not(.progress .spread) {
+    flex-wrap: wrap;
+  }
+  .quick-amounts {
+    gap: 5px;
+  }
+  .quick-amounts button {
+    font-size: 0.88rem;
+    padding-inline: 3px;
+  }
+  .guide .rules summary {
+    font-size: 0.95rem;
+  }
+  .guide .rules p {
+    font-size: 0.9rem;
+  }
+  .wallet-list > .segments {
+    width: 100%;
+    gap: 0;
+  }
+  .wallet-list .segments button {
+    font-size: 0.83rem;
+    padding-inline: 6px;
+  }
+  .movement,
+  .ticket {
+    padding: 13px 12px;
+    gap: 10px;
+  }
+  .movement .m-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+  }
+  .movement .m-icon .lucide {
+    width: 15px;
+  }
+  .end-text strong {
+    font-size: 1rem;
+  }
+  .end-text small {
+    font-size: 0.76rem;
+  }
+  .movement .end-text {
+    max-width: 33%;
+  }
+  .movement p,
+  .movement .under,
+  .ticket p {
+    font-size: 0.85rem;
+  }
+  .wallet-list .spread h2 {
+    font-size: 1.1rem;
+  }
+  .wallet-list .select select {
+    font-size: 0.89rem;
+  }
+  .admin-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 7px;
+    border-radius: 13px;
+  }
+  .admin-nav button,
+  .admin-nav a {
+    flex-shrink: 0;
+    padding: 9px 10px;
+    gap: 7px;
+    font-size: 0.88rem;
+  }
+  .admin-main {
+    gap: 14px;
+  }
+  .admin-main h2 {
+    font-size: 1.12rem;
+  }
+  .admin-main .spread time {
+    font-size: 0.77rem;
+  }
+  .admin-main .demo-task {
+    padding: 16px;
+  }
+  .metric-button {
+    padding: 13px 11px;
+  }
+  .metric-button .stat span {
+    font-size: 0.81rem;
+  }
+  .metric-button .stat strong {
+    font-size: 1.1rem;
+  }
+  .dash-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr) 15px;
+    padding: 13px 12px;
+    gap: 7px 9px;
+  }
+  .admin-row > :nth-child(2) {
+    grid-column: 1/3;
+    grid-row: 2;
+    width: 100%;
+    gap: 3px;
+  }
+  .admin-row > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .admin-row > :last-child {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .admin-row .flag {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .admin-main .immediate {
+    align-items: flex-start;
+    gap: 9px;
+    flex-direction: column;
+    padding: 0 12px 14px;
+  }
+  .admin-buttons,
+  .field-grid {
+    gap: 10px;
+  }
+  .admin-buttons .btn {
+    font-size: 0.83rem;
+    padding-inline: 5px;
+    gap: 5px;
+  }
+  .admin-settings .spread {
+    flex-wrap: wrap;
+  }
+  .admin-settings .spread .btn {
+    font-size: 0.87rem;
+    padding-inline: 10px;
+  }
+  .admin-settings label {
+    font-size: 0.83rem;
+  }
+  .admin-filters {
+    gap: 7px;
+  }
+  .admin-filters .searchbox {
+    flex-basis: 100%;
+  }
+  .admin-filters .select {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+  .admin-filters .select select {
+    font-size: 0.86rem;
+    padding-left: 9px;
+    padding-right: 28px;
+  }
+  .admin-filters .select svg {
+    right: 7px;
+  }
+  .result-count .text-button {
+    font-size: 0.77rem;
+  }
+  .dialog-inside {
+    padding: 18px 16px;
+    gap: 15px;
+  }
+  .dialog-head h2 {
+    font-size: 1.11rem;
+  }
+  dialog {
+    border-radius: 16px;
+    box-shadow: 3px 4px var(--ink);
+    max-height: calc(100dvh - 26px);
+  }
+  .dialog-actions .btn {
+    padding: 9px;
+    font-size: 0.89rem;
+  }
+  .rules + .rules {
+    margin-top: -15px;
+  }
+  .profile-summary {
+    flex-wrap: wrap;
+  }
+  .wallet-card .amount {
+    overflow-wrap: anywhere;
+  }
+  .pager {
+    gap: 10px;
+  }
+  footer.frame {
+    padding: 21px 0 26px;
+    gap: 15px;
+    font-size: 0.82rem;
+  }
+  footer .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 15px;
+  }
+  footer button {
+    gap: 5px;
+  }
+}
+@media (max-width: 385px) {
+  .frame {
+    width: calc(100% - 24px);
+  }
+  .brand .bolt {
+    width: 26px;
+  }
+  .top-inner .brand span {
+    font-size: 0.98rem;
+  }
+  .top-inner nav button {
+    font-size: 0.745rem;
+    gap: 3px;
+  }
+  .tools > .icon {
+    width: 27px;
+  }
+  .tools .wallet-pill {
+    margin-right: 2px;
+  }
+  .account .avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .top-inner .tools {
+    gap: 1px;
+  }
+  .hero-content {
+    padding: 16px 13px 14px;
+  }
+  .hero h1 {
+    font-size: 6.05vw;
+  }
+  .hero p {
+    font-size: 0.78rem;
+  }
+  .hero-actions {
+    gap: 7px;
+  }
+  .hero-actions .btn {
+    gap: 4px;
+    font-size: 0.78rem;
+    padding-inline: 5px;
+  }
+  .hero-actions .how {
+    font-size: 0.74rem;
+    gap: 3px;
+  }
+  .hero-actions .how svg {
+    display: none;
+  }
+  .shelf h2 {
+    font-size: 0.98rem;
+  }
+  .shelf-right .row .by-code {
+    padding-inline: 7px;
+    font-size: 0.78rem;
+  }
+  .calc {
+    gap: 10px;
+  }
+  .calc .money-summary {
+    gap: 8px 10px;
+  }
+  .calc .money-summary > div > span:first-child {
+    font-size: 0.71rem;
+  }
+  .library-head .segments button,
+  .shelf-right .segments button {
+    font-size: 0.75rem;
+  }
+  .step-tabs button {
+    flex-direction: column;
+  }
+  .card-bottom small {
+    display: none;
+  }
+  .card-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-main .result-count {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .wallet-list .segments button {
+    font-size: 0.75rem;
+  }
+  .breadcrumb > .row {
+    gap: 6px;
+  }
+  .demo-strip .lucide {
+    display: none;
+  }
+  .buy .segments button {
+    padding-inline: 4px !important;
+    font-size: 0.86rem !important;
+  }
+}
+@media (max-width: 350px) {
+  .tools .bell {
+    display: none;
+  }
+  .top-inner nav .lucide {
+    display: none;
+  }
+  footer .lucide {
+    display: none;
+  }
+  .hero-actions .btn .lucide {
+    display: none;
+  }
+  .demo-strip {
+    font-size: 0.74rem;
+  }
+  .editor-actions.spread {
+    flex-wrap: wrap;
+  }
+  .dialog-inside .admin-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

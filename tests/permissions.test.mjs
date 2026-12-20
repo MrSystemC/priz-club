@@ -1,0 +1,181 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { platform, listing, asGuest } from './fixture.mjs'
+import { checked } from '../lib/memory.mjs'
+import { random } from '../lib/prizes.mjs'
+import { api } from '../server/api.mjs'
+
+test('Public admin overview cannot list staff data or become a working demo', async (t) => {
+  const { root, host, admin, anna, env, a, desk } = await platform(t)
+  await a('request', { amount: 200, note: 'Приватный комментарий' })
+  const { id } = await host('submit', listing)
+  const publicUser = asGuest(env, random(32)),
+    raw = checked(publicUser)
+  for (const op of ['approve', 'publish', 'adjust', 'inspect', 'registerAdmin']) {
+    assert.equal((await publicUser(op, { id, pid: anna.id, demo: true, role: 'owner' })).status, 401)
+  }
+  await raw('register', { name: 'Зритель', face: 1, role: 'owner' })
+  const me = (await raw('sync')).me
+  assert.equal(me.role, 'player')
+  assert.equal(me.kind, 'guest')
+  for (const user of [raw, checked(asGuest(env)), a]) {
+    for (const tab of ['players', 'draws', 'ledger', 'audit', 'reports', 'requests', 'settings']) {
+      const result = await user('sync', { page: 'admin', demo: true, tab })
+      assert.equal(result.admin, undefined)
+      assert.equal(result.overview.total, 0)
+      assert.equal(result.attention, undefined)
+      for (const secret of [admin.id, id, listing.title, admin.name])
+        assert.equal(JSON.stringify(result).includes(secret), false)
+      if (user !== a) assert.equal(JSON.stringify(result).includes('Приватный комментарий'), false)
+    }
+  }
+  assert.equal((await desk('requests')).total, 1)
+  await assert.rejects(root('role', { pid: me.id, role: 'admin', reason: 'Новая должность' }))
+  await assert.rejects(raw('inspect', { pid: me.id }))
+  await assert.rejects(raw('settings', { config: {} }))
+  await assert.rejects(raw('approve', { id: (await desk('requests')).rows[0].id, amount: 200 }))
+  await assert.rejects(raw('publish', { id, rev: 0 }))
+})
+test('Moderators get review tools, admins get finances, and owner alone grants membership', async (t) => {
+  const { root, a, b, host, anna, boris, owner, desk, draw, call } = await platform(t)
+  const { id } = await host('submit', listing)
+  await root('role', { pid: anna.id, role: 'mod', reason: 'Оператор' })
+  await root('role', { pid: boris.id, role: 'admin', reason: 'Финансы' })
+  await assert.rejects(b('role', { pid: owner.id, role: 'admin', reason: 'Ошибка' }))
+  await assert.rejects(root('role', { pid: anna.id, role: 'owner', reason: 'Ошибка' }))
+  for (const tab of ['requests', 'ledger', 'audit', 'commissions', 'settings'])
+    assert.equal((await call('anna')('sync', { page: 'admin', tab })).status, 403)
+  assert.equal((await desk('draws', {}, a)).rows[0].id, id)
+  assert.equal((await desk('players', {}, a)).rows[0].coins, undefined)
+  assert.equal((await a('inspect', { pid: boris.id })).player.coins, undefined)
+  await a('publish', { id, rev: 0 })
+  assert.equal((await draw(id)).status, 'live')
+  await assert.rejects(a('cancel', { id, rev: 1, reason: 'Проверка' }))
+  await assert.rejects(a('adjust', { pid: owner.id, amount: 1, reason: 'Проверка' }))
+  await assert.rejects(b('block', { pid: owner.id, reason: 'Закрыть' }))
+  await a('freeze', { id, rev: 1, reason: 'Проверка' })
+  await a('block', { pid: owner.id, reason: 'Закрытие доступа' })
+  assert.ok((await host('sync')).me.ban)
+  await assert.rejects(host('request', { amount: 200 }))
+  await assert.rejects(a('resume', { id, rev: 2, reason: 'Проверка' }))
+  await b('unblock', { pid: owner.id, reason: 'Проверено' })
+  await a('resume', { id, rev: 2, reason: 'Проверено' })
+  await b('adjust', { pid: owner.id, amount: 33, reason: 'Начисление' })
+  await assert.rejects(b('adjust', { pid: owner.id, amount: -34, reason: 'Списание' }))
+  await b('adjust', { pid: owner.id, amount: -1, reason: 'Списание' })
+  assert.equal((await host('sync')).me.coins, 320)
+  assert.ok((await desk('audit', { status: 'adjust' })).total === 2)
+  await root('role', { pid: boris.id, role: 'player', reason: 'Смена роли' })
+  await assert.rejects(b('adjust', { pid: owner.id, amount: 33, reason: 'Начисление' }))
+})
+test('Funding requests are single-use, capped, rejectable, retractable and concurrency safe', async (t) => {
+  const { root, a, b, host, call, wallet, balance, DB } = await platform(t)
+  for (const amount of [0, -5, 100000000, 1.1, '12']) await assert.rejects(a('request', { amount }))
+  const { id } = await a('request', { amount: 44 })
+  await assert.rejects(a('request', { amount: 55 }))
+  await assert.rejects(b('withdraw', { id }))
+  await assert.rejects(root('approve', { id, amount: 45 }))
+  const attempts = await Promise.all([1, 2, 3].map(() => call('manager')('approve', { id, amount: 20 })))
+  assert.deepEqual(attempts.map((r) => r.status).sort(), [200, 409, 409])
+  assert.equal((await wallet(a)).me.coins, 200)
+  assert.equal((await balance()).issued, 200)
+  const r = await b('request', { amount: 50 })
+  await root('decline', { id: r.id, reply: 'Лимит исчерпан' })
+  assert.equal((await wallet(b)).wallet.requests[0].reply, 'Лимит исчерпан')
+  const h = await host('request', { amount: 9 })
+  DB.prepare('UPDATE players SET last_request=0').run()
+  await assert.rejects(host('request', { amount: 8 }))
+  await host('withdraw', { id: h.id })
+  assert.equal((await wallet(host)).pending, null)
+  await assert.rejects(root('approve', { id: h.id, amount: 9 }))
+})
+test('Guest profile binds to trusted sign-in once, keeps tickets, old key loses access', async (t) => {
+  const { env, grant, publish } = await platform(t)
+  const k = random(32)
+  const guest = checked(asGuest(env, k))
+  await guest('register', { name: 'Лис', face: 2 })
+  await grant(guest, 10)
+  const id = await publish()
+  await guest('buy', { id, price: 7, qty: 1, numbers: [2] })
+  const old = (await guest('sync')).me
+  const signed = checked(asGuest(env, k, { 'oai-authenticated-user-id': 'local-link' }))
+  const me = (await signed('sync')).me
+  assert.equal(me.id, old.id)
+  assert.equal(me.kind, 'member')
+  assert.equal((await guest('sync')).me, null)
+  const elsewhere = checked(asGuest(env, random(32), { 'oai-authenticated-user-id': 'local-link' }))
+  assert.deepEqual((await elsewhere('sync', { page: 'entries' })).list.rows[0].numbers, [2])
+  assert.equal((await elsewhere('sync')).me.coins, 30)
+})
+test('Settings have revision control, category restrictions and global controls', async (t) => {
+  const { root, host, env, publish, a } = await platform(t)
+  const get = async () => (await root('sync', { page: 'admin', tab: 'settings' })).config
+  const config = await get()
+  await assert.rejects(root('settings', { config: { ...config, maxCount: 1 } }))
+  await root('settings', {
+    config: { ...config, disabled: ['bike'], registrations: false, banner: 'Новая информация' },
+  })
+  await assert.rejects(root('settings', { config: { ...config, maxPrice: 1 } }))
+  await assert.rejects(host('submit', listing))
+  await assert.rejects(checked(asGuest(env, random(32)))('register', { name: 'Никита', face: 0 }))
+  const id = await publish({ category: 'tech' })
+  await root('settings', { config: { ...(await get()), purchases: false } })
+  await assert.rejects(a('buy', { id, price: 7, qty: 1 }), /приостановлены/)
+  assert.equal((await a('sync')).config.banner, 'Новая информация')
+})
+test('API checks origin, method, content type and payload size', async (t) => {
+  const { env } = await platform(t)
+  assert.equal((await api(new Request('https://training.invalid/api'), env)).status, 405)
+  for (const extra of [
+    { Origin: 'https://else.invalid' },
+    { 'Sec-Fetch-Site': 'cross-site' },
+    { 'X-Priz': '0' },
+  ])
+    assert.equal((await asGuest(env, null, extra)()).status, 403)
+  assert.equal((await asGuest(env, null, { 'Content-Type': 'text/plain' })()).status, 415)
+  assert.equal((await asGuest(env)('sync', { long: 'Я'.repeat(8500) })).status, 413)
+  assert.equal((await asGuest(env)('sync', { page: 'draw', id: 'a/b' })).status, 400)
+  assert.equal((await asGuest(env)('sync', { category: ['gift'] })).status, 400)
+})
+test('Same user cannot get financial privileges by changing their profile', async (t) => {
+  const { a, call, admin } = await platform(t)
+  await a('profile', { name: 'Анна Про', face: 3, role: 'owner', coins: 100000 })
+  const { me } = await a('sync')
+  assert.equal(me.coins, 0)
+  assert.equal(me.role, 'player')
+  assert.equal((await call('anna')('role', { pid: me.id, role: 'owner', reason: 'Проверка' })).status, 403)
+  assert.equal((await call('anna')('inspect', { pid: admin.id })).status, 403)
+  await assert.rejects(a('profile', { name: 'Администратор', face: 4 }))
+  await assert.rejects(a('profile', { name: 'Борис', face: 4 }))
+})
+test('Only an empty guest with no receipts, moderation or decisions can remove its drafts', async (t) => {
+  const { env, root, a, grant, DB } = await platform(t)
+  const create = async (name) => {
+    const user = checked(asGuest(env, random(32)))
+    await user('register', { name, face: 2 })
+    return [user, (await user('sync')).me.id]
+  }
+  const [guest, pid] = await create('Профиль')
+  const erase = () => guest('forget', { pid, confirm: true })
+  await assert.rejects(guest('forget', { pid }))
+  await assert.rejects(a('forget', { pid, confirm: true }))
+  const rq = await guest('request', { amount: 10 })
+  await assert.rejects(erase())
+  await guest('withdraw', rq)
+  const d = await guest('submit', listing)
+  await assert.rejects(erase())
+  await guest('cancel', { id: d.id })
+  await erase()
+  assert.equal((await guest('sync')).me, null)
+  assert.equal(DB.prepare('SELECT count(*) AS n FROM draws').first().n, 0)
+  assert.equal(DB.prepare('SELECT count(*) AS n FROM actions WHERE pid=?').bind(pid).first().n, 0)
+  const [funded, other] = await create('Второй')
+  await grant(funded, 5)
+  await root('adjust', { pid: other, amount: -5, reason: 'Сверка' })
+  await assert.rejects(funded('forget', { pid: other, confirm: true }))
+  const [reviewed, last] = await create('Третий')
+  const r = await reviewed('submit', listing)
+  await root('reject', { id: r.id, rev: 0, reason: 'Нужны подробности' })
+  await reviewed('cancel', { id: r.id })
+  await assert.rejects(reviewed('forget', { pid: last, confirm: true }))
+})
